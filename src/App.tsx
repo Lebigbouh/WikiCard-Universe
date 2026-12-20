@@ -19,6 +19,7 @@ import { Card } from './components/Card';
 import { DossierOpener } from './components/DossierOpener';
 import { DuelArena } from './components/DuelArena';
 import { Footer } from './components/Footer';
+import { SplashScreen } from './components/SplashScreen';
 import { sfx } from './utils/sound';
 
 const ALL_CARDS = cardsData as AnomalyCard[];
@@ -44,6 +45,7 @@ export function App() {
     resetCollection,
   } = useCollection();
 
+  const [showSplash, setShowSplash] = useState(true);
   const [tab, setTab] = useState<'ARCHIVE' | 'DUEL' | 'OPEN'>('ARCHIVE');
   const [filterClass, setFilterClass] = useState<'ALL' | ContainmentClass>('ALL');
   const [query, setQuery] = useState('');
@@ -75,11 +77,30 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#0F1012] text-[#EAE6DF] selection:bg-[#A62626] selection:text-white">
+      {/* Écran d'accueil */}
+      <AnimatePresence>
+        {showSplash && (
+          <SplashScreen
+            unlockedCount={unlockedCount}
+            totalCount={ALL_CARDS.length}
+            dailyPacksLeft={state.dailyPacksLeft}
+            onEnter={(targetTab) => {
+              setTab(targetTab);
+              setShowSplash(false);
+            }}
+          />
+        )}
+      </AnimatePresence>
+
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#0F1012]/90 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4">
           <div>
-            <h1 className="text-xl font-black uppercase tracking-tight text-[#EAE6DF]">
+            <h1
+              onClick={() => setShowSplash(true)}
+              title="Retour à l'écran d'accueil"
+              className="cursor-pointer text-xl font-black uppercase tracking-tight text-[#EAE6DF] transition hover:opacity-80"
+            >
               ARCHIVE <span className="text-[#A62626]">//</span> OMEGA
             </h1>
             <div className="mt-0.5 flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.15em] text-zinc-500">
