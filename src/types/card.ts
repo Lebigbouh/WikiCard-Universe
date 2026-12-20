@@ -26,7 +26,12 @@ export interface AnomalyCard {
   attribution: string;
   /** Couleur d'accentuation optionnelle pour le visuel géométrique/brutaliste */
   accent?: string;
+  /** Couleur d'accentuation optionnelle pour le visuel géométrique/brutaliste */
+  accent?: string;
+  /** Chemin vers l'image dans /public/images/ ou URL externe */
+  image?: string;
 }
+
 
 export interface CollectionState {
   /** Map d'id de carte -> nombre d'exemplaires obtenus (accréditation) */
