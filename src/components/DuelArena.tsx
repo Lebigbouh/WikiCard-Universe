@@ -264,183 +264,70 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
           </div>
         </div>
 
-        {/* Colonne de droite : Triangle tactique + Journal */}
-        <div className="flex flex-col gap-6">
-          {/* Schéma triangulaire Pierre-Feuille-Ciseaux */}
-          <div className="flex flex-col items-center border border-zinc-800 bg-[#141518] p-4">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
-              // Triangle tactique (+3 bonus)
+        {/* Résultat de la dernière manche */}
+        <div className="flex flex-col justify-center border border-zinc-800 bg-[#141518] p-5">
+          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+            // Journal de la dernière manche
+          </p>
+
+          {!lastRound ? (
+            <p className="py-12 text-center text-xs text-zinc-600">
+              Sélectionnez une carte et lancez une approche pour engager le
+              Terminal.
             </p>
+          ) : (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="border border-zinc-700 bg-black/40 p-3">
+                  <p className="text-[9px] text-zinc-500">VOTRE CARTE</p>
+                  <p className="truncate text-xs font-bold text-[#EAE6DF]">
+                    {lastRound.playerCard.name}
+                  </p>
+                  <p className="mt-1 text-[10px] text-zinc-400">
+                    {STAT_META[lastRound.playerStat].label}
+                    {lastRound.advantage === 'PLAYER' && (
+                      <span className="ml-1 text-[#4AF626]">(+3)</span>
+                    )}
+                  </p>
+                  <p className="mt-1 text-2xl font-black text-[#EAE6DF]">
+                    {lastRound.playerTotal}
+                  </p>
+                </div>
 
-            <div className="relative h-48 w-64 select-none">
-              <svg
-                viewBox="0 0 260 190"
-                className="h-full w-full"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+                <div className="border border-zinc-700 bg-black/40 p-3 text-right">
+                  <p className="text-[9px] text-zinc-500">TERMINAL</p>
+                  <p className="truncate text-xs font-bold text-[#EAE6DF]">
+                    {lastRound.enemyCard.name}
+                  </p>
+                  <p className="mt-1 text-[10px] text-zinc-400">
+                    {STAT_META[lastRound.enemyStat].label}
+                    {lastRound.advantage === 'ENEMY' && (
+                      <span className="ml-1 text-[#A62626]">(+3)</span>
+                    )}
+                  </p>
+                  <p className="mt-1 text-2xl font-black text-[#EAE6DF]">
+                    {lastRound.enemyTotal}
+                  </p>
+                </div>
+              </div>
+
+              <div
+                className={`border p-3 text-center text-xs font-bold uppercase tracking-widest ${
+                  lastRound.winner === 'PLAYER'
+                    ? 'border-[#4AF626]/60 bg-[#4AF626]/10 text-[#4AF626]'
+                    : lastRound.winner === 'ENEMY'
+                    ? 'border-[#A62626]/60 bg-[#A62626]/10 text-[#A62626]'
+                    : 'border-zinc-700 bg-zinc-900 text-zinc-400'
+                }`}
               >
-                <defs>
-                  <marker
-                    id="arrow-red"
-                    markerWidth="8"
-                    markerHeight="8"
-                    refX="6"
-                    refY="3"
-                    orient="auto"
-                  >
-                    <path d="M0,0 L0,6 L7,3 z" fill="#A62626" />
-                  </marker>
-                  <marker
-                    id="arrow-green"
-                    markerWidth="8"
-                    markerHeight="8"
-                    refX="6"
-                    refY="3"
-                    orient="auto"
-                  >
-                    <path d="M0,0 L0,6 L7,3 z" fill="#4AF626" />
-                  </marker>
-                  <marker
-                    id="arrow-cyan"
-                    markerWidth="8"
-                    markerHeight="8"
-                    refX="6"
-                    refY="3"
-                    orient="auto"
-                  >
-                    <path d="M0,0 L0,6 L7,3 z" fill="#0891B2" />
-                  </marker>
-                </defs>
-
-                {/* DANGER -> CONFINEMENT */}
-                <line
-                  x1="150"
-                  y1="45"
-                  x2="195"
-                  y2="132"
-                  stroke="#A62626"
-                  strokeWidth="2"
-                  markerEnd="url(#arrow-red)"
-                />
-                {/* CONFINEMENT -> ANOMALIE */}
-                <line
-                  x1="175"
-                  y1="156"
-                  x2="85"
-                  y2="156"
-                  stroke="#4AF626"
-                  strokeWidth="2"
-                  markerEnd="url(#arrow-green)"
-                />
-                {/* ANOMALIE -> DANGER */}
-                <line
-                  x1="65"
-                  y1="132"
-                  x2="110"
-                  y2="45"
-                  stroke="#0891B2"
-                  strokeWidth="2"
-                  markerEnd="url(#arrow-cyan)"
-                />
-              </svg>
-
-              {/* Sommet : DANGER */}
-              <div className="absolute left-1/2 top-0 flex -translate-x-1/2 flex-col items-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[#A62626] bg-[#141518] text-[#A62626]">
-                  <Skull className="h-5 w-5" />
-                </div>
-                <span className="mt-1 text-[9px] font-bold tracking-widest text-[#A62626]">
-                  DANGER
-                </span>
-              </div>
-
-              {/* Bas droite : CONFINEMENT */}
-              <div className="absolute bottom-0 right-2 flex flex-col items-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[#4AF626] bg-[#141518] text-[#4AF626]">
-                  <Shield className="h-5 w-5" />
-                </div>
-                <span className="mt-1 text-[9px] font-bold tracking-widest text-[#4AF626]">
-                  CONFINEMENT
-                </span>
-              </div>
-
-              {/* Bas gauche : ANOMALIE */}
-              <div className="absolute bottom-0 left-2 flex flex-col items-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[#0891B2] bg-[#141518] text-[#0891B2]">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <span className="mt-1 text-[9px] font-bold tracking-widest text-[#0891B2]">
-                  ANOMALIE
-                </span>
+                {lastRound.winner === 'PLAYER'
+                  ? 'Manche remportée !'
+                  : lastRound.winner === 'ENEMY'
+                  ? 'Manche perdue...'
+                  : 'Égalité parfaite.'}
               </div>
             </div>
-          </div>
-
-          {/* Résultat de la dernière manche */}
-          <div className="flex flex-1 flex-col justify-center border border-zinc-800 bg-[#141518] p-5">
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
-              // Journal de la dernière manche
-            </p>
-
-            {!lastRound ? (
-              <p className="py-8 text-center text-xs text-zinc-600">
-                Sélectionnez une carte et lancez une approche pour engager le
-                Terminal.
-              </p>
-            ) : (
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="border border-zinc-700 bg-black/40 p-3">
-                    <p className="text-[9px] text-zinc-500">VOTRE CARTE</p>
-                    <p className="truncate text-xs font-bold text-[#EAE6DF]">
-                      {lastRound.playerCard.name}
-                    </p>
-                    <p className="mt-1 text-[10px] text-zinc-400">
-                      {STAT_META[lastRound.playerStat].label}
-                      {lastRound.advantage === 'PLAYER' && (
-                        <span className="ml-1 text-[#4AF626]">(+3)</span>
-                      )}
-                    </p>
-                    <p className="mt-1 text-2xl font-black text-[#EAE6DF]">
-                      {lastRound.playerTotal}
-                    </p>
-                  </div>
-
-                  <div className="border border-zinc-700 bg-black/40 p-3 text-right">
-                    <p className="text-[9px] text-zinc-500">TERMINAL</p>
-                    <p className="truncate text-xs font-bold text-[#EAE6DF]">
-                      {lastRound.enemyCard.name}
-                    </p>
-                    <p className="mt-1 text-[10px] text-zinc-400">
-                      {STAT_META[lastRound.enemyStat].label}
-                      {lastRound.advantage === 'ENEMY' && (
-                        <span className="ml-1 text-[#A62626]">(+3)</span>
-                      )}
-                    </p>
-                    <p className="mt-1 text-2xl font-black text-[#EAE6DF]">
-                      {lastRound.enemyTotal}
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className={`border p-3 text-center text-xs font-bold uppercase tracking-widest ${
-                    lastRound.winner === 'PLAYER'
-                      ? 'border-[#4AF626]/60 bg-[#4AF626]/10 text-[#4AF626]'
-                      : lastRound.winner === 'ENEMY'
-                      ? 'border-[#A62626]/60 bg-[#A62626]/10 text-[#A62626]'
-                      : 'border-zinc-700 bg-zinc-900 text-zinc-400'
-                  }`}
-                >
-                  {lastRound.winner === 'PLAYER'
-                    ? 'Manche remportée !'
-                    : lastRound.winner === 'ENEMY'
-                    ? 'Manche perdue...'
-                    : 'Égalité parfaite.'}
-                </div>
-              </div>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </div>
