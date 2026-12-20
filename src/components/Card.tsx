@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Lock, ShieldAlert, Eye, RotateCw } from 'lucide-react';
 import { AnomalyCard, ContainmentClass } from '../types/card';
+import { sfx } from '../utils/sound';
 
 interface CardProps {
   card: AnomalyCard;
@@ -82,9 +83,13 @@ export const Card: React.FC<CardProps> = ({
     <div
       className="relative h-[420px] w-full max-w-[300px] cursor-pointer"
       style={{ perspective: 1200 }}
-      onClick={() => {
-        if (onClick) onClick();
-        else if (onFlip) onFlip();
+     onClick={() => {
+        if (onClick) {
+          onClick();
+        } else if (onFlip) {
+          sfx.flip();
+          onFlip();
+        }
       }}
     >
       <motion.div
@@ -221,6 +226,7 @@ export const Card: React.FC<CardProps> = ({
               onClick={(e) => {
                 if (!isDecrypted && onDecrypt) {
                   e.stopPropagation();
+                  sfx.decrypt();
                   onDecrypt();
                 }
               }}
