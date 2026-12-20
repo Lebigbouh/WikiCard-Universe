@@ -6,6 +6,7 @@ import { AnomalyCard, ContainmentClass } from './types/card';
 import { useCollection } from './hooks/useCollection';
 import { Card } from './components/Card';
 import { DossierOpener } from './components/DossierOpener';
+import { Footer } from './components/Footer';
 
 const ALL_CARDS = cardsData as AnomalyCard[];
 const FILTERS: ('ALL' | ContainmentClass)[] = [
@@ -17,9 +18,8 @@ const FILTERS: ('ALL' | ContainmentClass)[] = [
 ];
 
 export function App() {
-  const { state, unlockedCount, addCards, decryptNote, resetCollection } =
-    useCollection();
-
+const { state, unlockedCount, addCards, decryptNote, importCollection, resetCollection } =
+  useCollection();
   const [tab, setTab] = useState<'ARCHIVE' | 'OPEN'>('ARCHIVE');
   const [filterClass, setFilterClass] = useState<'ALL' | ContainmentClass>('ALL');
   const [query, setQuery] = useState('');
@@ -153,7 +153,7 @@ export function App() {
           />
         )}
       </main>
-
+<Footer state={state} onImport={importCollection} />
       {/* Modale de carte plein écran (Flip 3D + Décryptage) */}
       <AnimatePresence>
         {selectedCard && (
