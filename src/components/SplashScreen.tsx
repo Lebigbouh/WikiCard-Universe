@@ -61,7 +61,6 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
       const lastIdx = lastRaw !== null ? parseInt(lastRaw, 10) : -1;
       let nextIdx = Math.floor(Math.random() * QUOTES.length);
 
-      // Évite de retomber deux fois de suite sur la même phrase
       if (QUOTES.length > 1 && nextIdx === lastIdx) {
         nextIdx = (nextIdx + 1) % QUOTES.length;
       }
@@ -88,17 +87,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
       transition={{ duration: 0.45 }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0F1012] p-6 font-mono text-[#EAE6DF]"
     >
-      {/* Cadre subtil d'archive */}
       <div className="pointer-events-none absolute inset-4 border border-zinc-800/70 sm:inset-8" />
 
       <div className="relative z-10 flex w-full max-w-2xl flex-col items-center text-center">
-        {/* Badge de statut */}
         <div className="mb-6 flex items-center gap-2 border border-zinc-800 bg-[#141518] px-3 py-1 text-[10px] tracking-[0.25em] text-[#4AF626]">
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>CONNEXION SÉCURISÉE // TERMINAL OMEGA</span>
         </div>
 
-        {/* Titre */}
         <h1 className="text-4xl font-black uppercase tracking-tight sm:text-5xl">
           ARCHIVE <span className="text-[#A62626]">//</span> OMEGA
         </h1>
@@ -108,7 +104,6 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           {dailyPacksLeft > 0 ? ` · ${dailyPacksLeft} GRATUIT(S) DISPONIBLE(S)` : ''}
         </p>
 
-        {/* Phrase du jour */}
         <motion.blockquote
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -123,7 +118,6 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           </footer>
         </motion.blockquote>
 
-        {/* Boutons d'accès */}
         <div className="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
           <button
             onClick={() => handleNavigate('ARCHIVE')}
