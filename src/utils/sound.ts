@@ -9,18 +9,20 @@ function getCtx(): AudioContext | null {
         .webkitAudioContext;
     if (AudioCtx) ctx = new AudioCtx();
   }
+  if (ctx && ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
   return ctx;
 }
 
 export function playTone(
   frequency: number,
-  duration = 0.06,
-  type: OscillatorType = 'square',
-  volume = 0.03
+  duration = 0.08,
+  type: OscillatorType = 'triangle',
+  volume = 0.18
 ) {
   const audioCtx = getCtx();
   if (!audioCtx) return;
-  if (audioCtx.state === 'suspended') audioCtx.resume();
 
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
@@ -28,7 +30,7 @@ export function playTone(
   osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
 
   gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
 
   osc.connect(gain);
   gain.connect(audioCtx.destination);
@@ -37,13 +39,13 @@ export function playTone(
 }
 
 export const sfx = {
-  flip: () => playTone(280, 0.05, 'triangle', 0.05),
+  flip: () => playTone(320, 0.07, 'triangle', 0.2),
   openPack: () => {
-    playTone(180, 0.08, 'sawtooth', 0.04);
-    setTimeout(() => playTone(320, 0.1, 'square', 0.03), 90);
+    playTone(220, 0.09, 'sawtooth', 0.15);
+    setTimeout(() => playTone(380, 0.12, 'square', 0.12), 90);
   },
   decrypt: () => {
-    playTone(520, 0.06, 'sine', 0.04);
-    setTimeout(() => playTone(780, 0.12, 'sine', 0.04), 70);
+    playTone(540, 0.08, 'sine', 0.18);
+    setTimeout(() => playTone(820, 0.15, 'sine', 0.18), 80);
   },
 };
