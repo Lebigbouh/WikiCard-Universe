@@ -1,5 +1,7 @@
 export type ContainmentClass = 'SAFE' | 'EUCLID' | 'KETER' | 'THAUMIEL';
 
+export type StatKey = 'danger' | 'anomaly' | 'containment';
+
 export interface AnomalyStats {
   /** Risque physique et létalité immédiate (1 à 10) */
   danger: number;
@@ -20,24 +22,29 @@ export interface AnomalyCard {
   summary: string;
   /** Rapport détaillé affiché au verso */
   report: string;
-  /** Note classifiée révélable par décryptage au verso */
+  /** Note classifiée révélable par décryptage au verso (palier 2) */
   redactedNote: string;
+  /** Archive secrète optionnelle (palier 3) */
+  lore?: string;
   /** Crédit obligatoire pour la licence CC BY-SA 3.0 ou création originale */
   attribution: string;
-  /** Couleur d'accentuation optionnelle pour le visuel géométrique/brutaliste */
-  accent?: string;
   /** Couleur d'accentuation optionnelle pour le visuel géométrique/brutaliste */
   accent?: string;
   /** Chemin vers l'image dans /public/images/ ou URL externe */
   image?: string;
 }
 
-
 export interface CollectionState {
-  /** Map d'id de carte -> nombre d'exemplaires obtenus (accréditation) */
+  /** Map d'id de carte -> nombre d'exemplaires possédés */
   unlocked: Record<string, number>;
   /** Liste des IDs de cartes dont la note censurée a été décryptée */
   decryptedNotes: string[];
   /** Nombre total de dossiers ouverts */
   packsOpened: number;
+  /** Crédits d'accréditation (CR) */
+  credits: number;
+  /** Nombre de dossiers gratuits restants aujourd'hui */
+  dailyPacksLeft: number;
+  /** Date du dernier rechargement quotidien (YYYY-MM-DD) */
+  lastDailyDate: string;
 }
