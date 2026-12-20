@@ -24,7 +24,7 @@ export interface AnomalyCard {
   report: string;
   /** Note classifiée révélable par décryptage au verso (palier 2) */
   redactedNote: string;
-  /** Archive secrète optionnelle (palier 3) */
+  /** Archive secrète optionnelle (palier 3 — 2 doublons) */
   lore?: string;
   /** Crédit obligatoire pour la licence CC BY-SA 3.0 ou création originale */
   attribution: string;
@@ -37,8 +37,10 @@ export interface AnomalyCard {
 export interface CollectionState {
   /** Map d'id de carte -> nombre d'exemplaires possédés */
   unlocked: Record<string, number>;
-  /** Liste des IDs de cartes dont la note censurée a été décryptée */
+  /** Liste des IDs de cartes dont la note censurée a été décryptée (palier 2) */
   decryptedNotes: string[];
+  /** Liste des IDs de cartes dont l'archive secrète a été débloquée (palier 3) */
+  unlockedLore: string[];
   /** Nombre total de dossiers ouverts */
   packsOpened: number;
   /** Crédits d'accréditation (CR) */
