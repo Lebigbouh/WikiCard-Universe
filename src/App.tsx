@@ -39,6 +39,7 @@ export function App() {
     consumePack,
     addCards,
     decryptNote,
+    unlockLore,
     sellDuplicate,
     addCredits,
     importCollection,
@@ -261,16 +262,17 @@ export function App() {
               </button>
 
               <Card
-                card={selectedCard}
-                isUnlocked={true}
-                count={selectedCount}
-                isFlipped={modalFlipped}
-                isDecrypted={state.decryptedNotes.includes(selectedCard.id)}
-                onFlip={() => setModalFlipped((f) => !f)}
-                onDecrypt={() => decryptNote(selectedCard.id)}
-                interactive={false}
-              />
-
+  card={selectedCard}
+  isUnlocked={true}
+  count={selectedCount}
+  isFlipped={modalFlipped}
+  isDecrypted={state.decryptedNotes.includes(selectedCard.id)}
+  isLoreUnlocked={state.unlockedLore.includes(selectedCard.id)}
+  onFlip={() => setModalFlipped((f) => !f)}
+  onDecrypt={() => decryptNote(selectedCard.id)}
+  onUnlockLore={() => unlockLore(selectedCard.id)}
+  interactive={false}
+/>
               <p className="mt-4 font-mono text-[10px] tracking-widest text-zinc-500">
                 Cliquez sur la carte pour la retourner
               </p>
