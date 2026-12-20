@@ -5,7 +5,7 @@ const STORAGE_KEY = 'archive_omega_collection_v1';
 
 const DEFAULT_STATE: CollectionState = {
   unlocked: {
-    'SCP-173': 1, // Une carte offerte au démarrage pour tester
+    'SCP-173': 1,
     'NW-001': 1,
   },
   decryptedNotes: [],
@@ -54,6 +54,27 @@ export function useCollection() {
     });
   }, []);
 
+  const importCollection = useCallback((rawData: unknown): boolean => {
+    if (!rawData || typeof rawData !== 'object') return false;
+    const candidate = rawData as Partial<CollectionState>;
+    if (
+      !candidate.unlocked ||
+      typeof candidate.unlocked !== 'object' ||
+      !Array.isArray(candidate.decryptedNotes)
+    ) {
+      return false;
+    }
+    setState({
+      unlocked: candidate.unlocked,
+      decryptedNotes: candidate.decryptedNotes.filter(
+        (id): id is string => typeof id === 'string'
+      ),
+      packsOpened:
+        typeof candidate.packsOpened === 'number' ? candidate.packsOpened : 0,
+    });
+    return true;
+  }, []);
+
   const resetCollection = useCallback(() => {
     setState(DEFAULT_STATE);
   }, []);
@@ -63,6 +84,7 @@ export function useCollection() {
     unlockedCount: Object.keys(state.unlocked).length,
     addCards,
     decryptNote,
+    importCollection,
     resetCollection,
   };
 }
