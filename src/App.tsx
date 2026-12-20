@@ -1,12 +1,25 @@
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Archive, FolderPlus, Search, X, RotateCcw } from 'lucide-react';
+import {
+  Archive,
+  FolderPlus,
+  Swords,
+  Search,
+  X,
+  RotateCcw,
+  Coins,
+} from 'lucide-react';
 import cardsData from './data/cards.json';
 import { AnomalyCard, ContainmentClass } from './types/card';
-import { useCollection } from './hooks/useCollection';
+import {
+  useCollection,
+  DUPLICATE_SELL_VALUES,
+} from './hooks/useCollection';
 import { Card } from './components/Card';
 import { DossierOpener } from './components/DossierOpener';
+import { DuelArena } from './components/DuelArena';
 import { Footer } from './components/Footer';
+import { sfx } from './utils/sound';
 
 const ALL_CARDS = cardsData as AnomalyCard[];
 const FILTERS: ('ALL' | ContainmentClass)[] = [
@@ -18,9 +31,20 @@ const FILTERS: ('ALL' | ContainmentClass)[] = [
 ];
 
 export function App() {
-const { state, unlockedCount, addCards, decryptNote, importCollection, resetCollection } =
-  useCollection();
-  const [tab, setTab] = useState<'ARCHIVE' | 'OPEN'>('ARCHIVE');
+  const {
+    state,
+    unlockedCount,
+    canOpenPack,
+    consumePack,
+    addCards,
+    decryptNote,
+    sellDuplicate,
+    addCredits,
+    importCollection,
+    resetCollection,
+  } = useCollection();
+
+  const [tab, setTab] = useState<'ARCHIVE' | 'DUEL' | 'OPEN'>('ARCHIVE');
   const [filterClass, setFilterClass] = useState<'ALL' | ContainmentClass>('ALL');
   const [query, setQuery] = useState('');
   const [selectedCard, setSelectedCard] = useState<AnomalyCard | null>(null);
@@ -45,6 +69,10 @@ const { state, unlockedCount, addCards, decryptNote, importCollection, resetColl
     setSelectedCard(card);
   };
 
+  const selectedCount = selectedCard
+    ? state.unlocked[selectedCard.id] || 0
+    : 0;
+
   return (
     <div className="min-h-screen bg-[#0F1012] text-[#EAE6DF] selection:bg-[#A62626] selection:text-white">
       {/* Header */}
@@ -54,12 +82,27 @@ const { state, unlockedCount, addCards, decryptNote, importCollection, resetColl
             <h1 className="text-xl font-black uppercase tracking-tight text-[#EAE6DF]">
               ARCHIVE <span className="text-[#A62626]">//</span> OMEGA
             </h1>
-            <p className="font-mono text-[10px] tracking-[0.2em] text-zinc-500">
-              DOSSIERS DÉCLASSIFIÉS : {unlockedCount} / {ALL_CARDS.length}
-            </p>
+            <div className="mt-0.5 flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.15em] text-zinc-500">
+              <span>
+                DOSSIERS : {unlockedCount} / {ALL_CARDS.length}
+              </span>
+              <span className="text-zinc-700">|</span>
+              <span className="flex items-center gap-1 text-[#D97706]">
+                <Coins className="h-3 w-3" />
+                {state.credits} CR
+              </span>
+              <span className="text-zinc-700">|</span>
+              <span
+                className={
+                  state.dailyPacksLeft > 0 ? 'text-[#4AF626]' : 'text-zinc-500'
+                }
+              >
+                {state.dailyPacksLeft} GRATUIT(S)
+              </span>
+            </div>
           </div>
 
-          <nav className="flex items-center gap-2 font-mono text-xs">
+          <nav className="flex flex-wrap items-center gap-2 font-mono text-xs">
             <button
               onClick={() => setTab('ARCHIVE')}
               className={`flex items-center gap-1.5 border px-3 py-2 uppercase tracking-wider transition ${
@@ -72,6 +115,17 @@ const { state, unlockedCount, addCards, decryptNote, importCollection, resetColl
               Archives
             </button>
             <button
+              onClick={() => setTab('DUEL')}
+              className={`flex items-center gap-1.5 border px-3 py-2 uppercase tracking-wider transition ${
+                tab === 'DUEL'
+                  ? 'border-[#D97706] bg-[#D97706] font-bold text-[#0F1012]'
+                  : 'border-[#D97706]/50 text-[#EAE6DF] hover:bg-[#D97706]/20'
+              }`}
+            >
+              <Swords className="h-3.5 w-3.5" />
+              Duel
+            </button>
+            <button
               onClick={() => setTab('OPEN')}
               className={`flex items-center gap-1.5 border px-3 py-2 uppercase tracking-wider transition ${
                 tab === 'OPEN'
@@ -80,7 +134,7 @@ const { state, unlockedCount, addCards, decryptNote, importCollection, resetColl
               }`}
             >
               <FolderPlus className="h-3.5 w-3.5" />
-              Ouvrir un Dossier
+              Ouvrir
             </button>
           </nav>
         </div>
@@ -88,7 +142,7 @@ const { state, unlockedCount, addCards, decryptNote, importCollection, resetColl
 
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 py-8">
-        {tab === 'ARCHIVE' ? (
+        {tab === 'ARCHIVE' && (
           <>
             {/* Barre de filtres et recherche */}
             <div className="mb-8 flex flex-col justify-between gap-4 border-b border-zinc-800 pb-6 md:flex-row md:items-center">
@@ -145,16 +199,32 @@ const { state, unlockedCount, addCards, decryptNote, importCollection, resetColl
               })}
             </div>
           </>
-        ) : (
+        )}
+
+        {tab === 'DUEL' && (
+          <DuelArena
+            allCards={ALL_CARDS}
+            unlockedMap={state.unlocked}
+            onDuelFinished={addCredits}
+          />
+        )}
+
+        {tab === 'OPEN' && (
           <DossierOpener
             allCards={ALL_CARDS}
             unlockedMap={state.unlocked}
+            dailyPacksLeft={state.dailyPacksLeft}
+            credits={state.credits}
+            canOpenPack={canOpenPack}
+            onConsumePack={consumePack}
             onCardsDrawn={addCards}
           />
         )}
       </main>
-<Footer state={state} onImport={importCollection} />
-      {/* Modale de carte plein écran (Flip 3D + Décryptage) */}
+
+      <Footer state={state} onImport={importCollection} />
+
+      {/* Modale de carte plein écran (Flip 3D + Décryptage + Revente doublon) */}
       <AnimatePresence>
         {selectedCard && (
           <motion.div
@@ -178,7 +248,7 @@ const { state, unlockedCount, addCards, decryptNote, importCollection, resetColl
               <Card
                 card={selectedCard}
                 isUnlocked={true}
-                count={state.unlocked[selectedCard.id] || 1}
+                count={selectedCount}
                 isFlipped={modalFlipped}
                 isDecrypted={state.decryptedNotes.includes(selectedCard.id)}
                 onFlip={() => setModalFlipped((f) => !f)}
@@ -189,6 +259,20 @@ const { state, unlockedCount, addCards, decryptNote, importCollection, resetColl
               <p className="mt-4 font-mono text-[10px] tracking-widest text-zinc-500">
                 Cliquez sur la carte pour la retourner
               </p>
+
+              {/* Bouton de revente si le joueur possède au moins 1 doublon */}
+              {selectedCount > 1 && (
+                <button
+                  onClick={() => {
+                    sfx.decrypt();
+                    sellDuplicate(selectedCard.id, selectedCard.class);
+                  }}
+                  className="mt-3 flex items-center gap-1.5 border border-[#D97706]/70 bg-[#D97706]/10 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#D97706] transition hover:bg-[#D97706]/25"
+                >
+                  <Coins className="h-3.5 w-3.5" />
+                  Revendre 1 doublon (+{DUPLICATE_SELL_VALUES[selectedCard.class]} CR)
+                </button>
+              )}
             </div>
           </motion.div>
         )}
