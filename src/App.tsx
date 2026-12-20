@@ -77,7 +77,6 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#0F1012] text-[#EAE6DF] selection:bg-[#A62626] selection:text-white">
-      {/* Écran d'accueil */}
       <AnimatePresence>
         {showSplash && (
           <SplashScreen
@@ -92,7 +91,6 @@ export function App() {
         )}
       </AnimatePresence>
 
-      {/* Header */}
       <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#0F1012]/90 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4">
           <div>
@@ -161,11 +159,9 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 py-8">
         {tab === 'ARCHIVE' && (
           <>
-            {/* Barre de filtres et recherche */}
             <div className="mb-8 flex flex-col justify-between gap-4 border-b border-zinc-800 pb-6 md:flex-row md:items-center">
               <div className="flex flex-wrap gap-2 font-mono text-[11px]">
                 {FILTERS.map((cls) => (
@@ -204,7 +200,6 @@ export function App() {
               </div>
             </div>
 
-            {/* Grille des cartes */}
             <div className="grid grid-cols-1 place-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredCards.map((card) => {
                 const count = state.unlocked[card.id] || 0;
@@ -245,7 +240,6 @@ export function App() {
 
       <Footer state={state} onImport={importCollection} />
 
-      {/* Modale de carte plein écran (Flip 3D + Décryptage + Revente doublon) */}
       <AnimatePresence>
         {selectedCard && (
           <motion.div
@@ -281,7 +275,6 @@ export function App() {
                 Cliquez sur la carte pour la retourner
               </p>
 
-              {/* Bouton de revente si le joueur possède au moins 1 doublon */}
               {selectedCount > 1 && (
                 <button
                   onClick={() => {
