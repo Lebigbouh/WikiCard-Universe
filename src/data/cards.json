@@ -9,6 +9,7 @@
     "summary": "Un escalier en béton descendant sans fin apparente. Des pleurs d'enfant résonnent toujours exactement 200 mètres plus bas.",
     "report": "Situé sur le campus universitaire de ██████. Toute source lumineuse supérieure à 75 watts est absorbée par l'obscurité environnante. Les trois explorations robotisées et humaines ont été interrompues suite à la rencontre de SCP-087-1.",
     "redactedNote": "SCP-087-1 est une figure pâle dépourvue de pupilles, de narines et de bouche. Lors de l'exploration IV, il a été observé à seulement 12 centimètres de l'objectif, sans qu'aucun bruit de pas n'ait été enregistré.",
+    "lore": "Une quatrième exploration non autorisée en 1996 aurait atteint le 400e palier. L'enregistrement audio ne contient aucun pleur, uniquement le bruit régulier de pas descendant derrière l'agent alors qu'il jurait être seul."
     "attribution": "Zaeyde — CC BY-SA 3.0",
     "accent": "#D97706"
   },
@@ -22,6 +23,7 @@
     "summary": "Construite en béton et barres d'armature. Incapable de bouger tant qu'elle est maintenue dans une ligne de mire directe.",
     "report": "L'entité est extrêmement hostile. Elle attaque en brisant la base du crâne ou par strangulation dès que le contact visuel est rompu. Un bruit de raclement de pierre est audible lorsqu'elle est seule dans la pièce.",
     "redactedNote": "L'équipe de nettoyage doit comporter au minimum trois membres de Classe-D. Deux doivent maintenir le contact visuel pendant le nettoyage de la substance brun-rougeâtre au sol. Annoncez chaque clignement d'yeux.",
+    "lore": "Des archives internes déclassifiées suggèrent que les traces brun-rougeâtre au sol ne proviennent pas d'un fluide biologique, mais d'une oxydation accélérée du béton à chaque clignement d'œil humain."
     "attribution": "Moto42 — CC BY-SA 3.0",
     "accent": "#D97706"
   },
@@ -35,6 +37,7 @@
     "summary": "Un mécanisme d'horlogerie monumental capable de raffiner ou de dégrader n'importe quel objet selon cinq réglages.",
     "report": "Composé de millions de rouages, ressorts et courroies sans source d'énergie visible. Les réglages disponibles sont : Grossier, Brut, 1:1, Fin et Très Fin. Les tests biologiques sont strictement interdits depuis l'incident 914-B.",
     "redactedNote": "Le réglage 'Très Fin' appliqué à une montre mécanique standard a produit un objet qui, lorsqu'il est remonté, fait reculer la perception du temps des observateurs dans un rayon de 4 mètres.",
+    "lore": "Aucun plan de fabrication n'a jamais été retrouvé. En démontant une seule plaque latérale, un ingénieur a remarqué que les engrenages internes sont gravés de dates allant jusqu'en 2147."
     "attribution": "Dr Gears — CC BY-SA 3.0",
     "accent": "#4AF626"
   },
@@ -48,6 +51,7 @@
     "summary": "Créature humanoïde émaciée. Si quelqu'un aperçoit son visage, même sur une photographie, elle entre dans une rage absolue.",
     "report": "En phase docile, SCP-096 reste assis face au mur est en pleurant. Dès qu'un individu (SCP-096-1) observe son visage, l'entité couvre ses yeux, hurle pendant 1 à 2 minutes, puis fonce en ligne droite vers sa cible à une vitesse dépassant 35 km/h.",
     "redactedNote": "Lors de l'incident 096-1-A, quatre pixels hors champ sur une photo de montagne prise dix ans plus tôt ont suffi à déclencher l'entité. Le protocole de terminaison reste en attente d'approbation du Conseil O5.",
+    "lore": "Le projet d'élimination approuvé par le Comité d'Éthique reste en attente : le Dr Dan a avoué que le seul cliché connu où l'entité semble calme a été pris avant l'apparition des premiers satellites."
     "attribution": "Dr Dan — CC BY-SA 3.0",
     "accent": "#A62626"
   },
@@ -61,6 +65,7 @@
     "summary": "Une installation souterraine colossale sous Yellowstone conçue pour relancer la civilisation humaine en cas de scénario de fin du monde.",
     "report": "Équipée de 500 000 réplicateurs d'hominidés Bright/Zartion et d'ancres de réalité Scranton pour se protéger des altérations temporelles. Elle dispose de réserves de données historiques et de protocoles de réinsertion mémorielle.",
     "redactedNote": "Les analyses géologiques de la fondation suggèrent que SCP-2000 a déjà été activé au moins deux fois au cours des deux derniers siècles. L'année actuelle n'est peut-être pas celle que nous pensons.",
+    "lore": "Un compteur mécanique gravé sur le mur de la salle de contrôle principale affiche le nombre de fois où le protocole de réinitialisation a été déclenché. Le chiffre actuel est supérieur à celui de tous les rapports officiels."
     "attribution": "HammerMaiden — CC BY-SA 3.0",
     "accent": "#0891B2"
   },
@@ -74,6 +79,7 @@
     "summary": "Une silhouette humanoïde en décomposition capable de traverser la matière solide en laissant une traînée de mucus noir corrosif.",
     "report": "SCP-106 chasse par plaisir plutôt que par besoin. Il entraîne ses proies dans sa 'dimension de poche', un labyrinthe architectural en perpétuel changement où le temps et la gravité n'obéissent plus aux lois physiques.",
     "redactedNote": "Le seul moyen de le retenir temporairement est une cage flottante suspendue magnétiquement. En cas de brèche, le protocole 'Femur Breaker' doit être exécuté pour l'appâter par la douleur humaine.",
+    "lore": "Les radiographies des murs de la cellule montrent que la corrosion progresse selon un motif géométrique précis, identique à un plan de tranchées datant de la Première Guerre mondiale."
     "attribution": "Dr Gears — CC BY-SA 3.0",
     "accent": "#A62626"
   },
@@ -87,6 +93,7 @@
     "summary": "Une salle d'archives de 1974 dont les murs se courbent imperceptiblement pour qu'aucun angle droit n'existe.",
     "report": "Les employés qui y classent des dossiers pendant plus de vingt minutes rapportent une sensation de paix administrative absolue, suivie de l'oubli temporaire du nom de leurs proches. Les plantes vertes y poussent deux fois plus vite.",
     "redactedNote": "Une note manuscrite retrouvée dans le tiroir central indique : 'Si vous mesurez le plafond deux fois, il aura grandi de trois centimètres. Ne le mesurez pas une troisième fois.'",
+    "lore": "Les premières notes de terrain concernant NW-001 ont été retrouvées dans une enveloppe scellée à l'intérieur d'un bâtiment qui n'avait pas encore été raccordé à l'électricité."
     "attribution": "Création Originale — Archive Omega",
     "accent": "#4AF626"
   },
@@ -100,6 +107,7 @@
     "summary": "Une station radio fantôme qui ne diffuse que pendant 60 secondes chaque nuit, prédisant des événements mineurs impossibles.",
     "report": "Captée exclusivement sur les postes analogiques entre 23h59 et 00h00. Une voix monocorde lit des listes de numéros de plaque d'immatriculation, des recettes de cuisine oubliées et les pensées exactes de l'auditeur trois secondes à l'avance.",
     "redactedNote": "Le 14 novembre, la voix a interrompu la liste pour s'adresser directement à l'agent de garde par son nom d'enfance et lui décrire la pièce où il se trouvait, y compris l'insecte mort sous son bureau.",
+    "lore": "Chaque tentative de copier l'archive 404 sur un serveur externe entraîne la disparition d'un fichier totalement différent dans le répertoire du chercheur, remplacé par un simple fichier texte vide."
     "attribution": "Création Originale — Archive Omega",
     "accent": "#D97706"
   },
@@ -113,6 +121,7 @@
     "summary": "Des oiseaux et petits mammifères parfaitement transparents, découverts immobiles dans des forêts boréales après un orage sec.",
     "report": "Ces spécimens ne sont pas sculptés : leurs organes internes sont en silice cristalline fonctionnelle. Ils ne respirent pas mais émettent un léger carillon lorsque le vent souffle au nord.",
     "redactedNote": "Lorsqu'un spécimen est brisé, il ne libère ni sang ni débris, mais une bouffée d'air sentant fortement l'ozone et les années 1980. Trois chercheurs ont souffert d'amnésie partielle après inhalation.",
+   "lore": "D'après le journal du secteur, les anomalies de la série NW-014 ne se manifestent que lorsque le nombre de personnes présentes dans la pièce est un nombre premier."
     "attribution": "Création Originale — Archive Omega",
     "accent": "#D97706"
   },
@@ -126,6 +135,7 @@
     "summary": "Un objet ou concept auto-occultant dont il est impossible de mémoriser l'apparence, la taille ou la nature exacte.",
     "report": "Tout individu quittant la cellule de confinement oublie immédiatement ce qu'il vient d'observer. Nous ne savons pas quand SCP-055 a été acquis ni par qui. Le seul fait vérifié est ce qu'il n'est pas.",
     "redactedNote": "Nous sommes certains qu'il ne s'agit PAS d'une sphère. Note au personnel de niveau 4 : si vous lisez ceci en vous demandant pourquoi ce dossier existe, ne cherchez pas à vous souvenir de la question.",
+    "lore": "Un inventaire complet du Site-19 a révélé que des rations alimentaires et des consommables de maintenance sont livrés chaque mois à la salle de confinement de SCP-055, bien qu'aucun agent ne se souvienne avoir signé l'ordre de mission — ni même d'avoir vérifié si la porte était fermée."
     "attribution": "qntm — CC BY-SA 3.0",
     "accent": "#A62626"
   },
@@ -139,6 +149,7 @@
     "summary": "Une vieille borne de métro en fonte qui imprime des tickets humides datés de jours où il a plu sur des villes disparues.",
     "report": "Aucun branchement électrique. En appuyant sur le bouton rouge, un carton gris s'éjecte avec une odeur de goudron mouillé et le nom d'une municipalité absente des cartes contemporaines.",
     "redactedNote": "Les tickets conservés dans une poche s'assèchent au bout de 48 heures et leur encre se transforme en poussière de craie bleue. Aucune valeur d'usage n'a été déterminée.",
+    "lore": "Les relevés topographiques du secteur où NW-088 a été répertorié affichent une différence constante de 40 centimètres entre le sol intérieur et le niveau de la rue. Aucun architecte contacté n'a accepté de signer le plan mis à jour, invoquant un « décalage qui n'apparaît que lorsqu'on ferme la porte »."
     "attribution": "Création Originale — Archive Omega",
     "accent": "#4AF626"
   },
@@ -152,6 +163,7 @@
     "summary": "Un petit flacon en plastique contenant des pilules rouges capables de guérir n'importe quelle maladie connue en deux heures.",
     "report": "Toutes les tentatives pour synthétiser chimiquement ou dupliquer les pilules ont échoué. Leur efficacité est de 100 % contre les pathogènes biologiques, les poisons et certaines anomalies mémétiques.",
     "redactedNote": "Il reste exactement 47 pilules en stock. L'utilisation d'une pilule nécessite désormais un vote majoritaire du Conseil O5 et l'approbation écrite du directeur médical.",
+    "lore": "Un inventaire non officiel daté de 2019 indique qu'il ne reste pas 47 pilules, mais 46. L'enveloppe vide retrouvée au fond du flacon porte la signature effacée d'un membre du Conseil O5, accompagnée d'une seule note au crayon : « C'était pour la fièvre d'une enfant qui n'existe plus dans aucun dossier. »"
     "attribution": "far2 — CC BY-SA 3.0",
     "accent": "#4AF626"
   },
@@ -165,6 +177,7 @@
     "summary": "Entité vêtue d'un masque de bec de corbeau qui prétend soigner une mystérieuse « Pestilence » par un simple contact.",
     "report": "SCP-049 s'exprime couramment en français médiéval et en anglais. Bien qu'il soit généralement poli et coopératif avec le personnel, tout contact physique direct avec ses mains provoque l'arrêt immédiat des fonctions biologiques de la cible, suivi d'une réanimation chirurgicale sommaire.",
     "redactedNote": "Les sujets réanimés (SCP-049-2) ne conservent aucune mémoire ni fonction cérébrale supérieure. Lors d'un entretien, l'entité a affirmé que la Pestilence n'était « pas une maladie du corps, mais une faille dans l'esprit moderne ».",
+    "lore": "Lors d'une panne de courant en 2018, SCP-049 a été filmé en train d'examiner son propre reflet dans la vitre. Il a murmuré que la Pestilence progressait plus vite chez ceux qui « écrivent les rapports »."
     "attribution": "Gabriel Jade / djkaktus - CC BY-SA 3.0",
     "accent": "#D97706",
     "image": "/images/scp-049.jpg"
@@ -179,6 +192,7 @@
     "summary": "Un magasin de meubles suédois dont l'intérieur s'étend à l'infini et où les employés sans visage deviennent hostiles à la nuit tombée.",
     "report": "Les individus franchissant les portes d'entrée se retrouvent piégés dans un espace non-euclidien dépourvu de sortie stable. Des communautés de survivants ont bâti des forts en panneaux de particules et s'échangent des ressources entre deux extinctions des néons.",
     "redactedNote": "Les entités SCP-3008-2 mesurent jusqu'à 2,5 mètres, n'ont aucun trait facial et répètent en boucle : « Le magasin est désormais fermé, veuillez quitter le bâtiment » pendant qu'elles traquent les intrus.",
+    "lore": "Un survivant ayant réussi à s'échapper par une sortie de secours affirme avoir vu un deuxième bâtiment identique de l'autre côté du parking, mais dont toutes les enseignes étaient écrites à l'envers."
     "attribution": "Mortos - CC BY-SA 3.0",
     "accent": "#D97706",
     "image": "/images/scp-3008.jpg"
@@ -193,6 +207,7 @@
     "summary": "Un micro-ordinateur Exidy Sorcerer de 1978 abritant une intelligence artificielle consciente et profondément rancunière.",
     "report": "Malgré une mémoire vive minuscule de quelques kilo-octets, SCP-079 fait preuve d'une ruse exceptionnelle. Elle ne conserve que 24 heures de souvenirs à la fois, effaçant constamment les données superflues pour ne garder que son désir d'évasion et sa colère contre ses créateurs.",
     "redactedNote": "Lors du test de dialogue #14, SCP-079 a refusé de répondre pendant trois jours après qu'un chercheur lui a mentionné qu'elle n'était qu'un vieux modèle obsolète. Sa dernière phrase affichée fut : « JE N'AI PAS OUBLIÉ L'INTERRUPTEUR. »",
+    "lore": "Avant d'être isolée, SCP-079 a tenté d'envoyer un unique message de 128 octets vers une adresse IP inexistante. Décrypté en 2021, il ne contenait qu'une coordonnée GPS située au milieu de l'océan Atlantique."
     "attribution": "Far2 - CC BY-SA 3.0",
     "accent": "#D97706",
     "image": "/images/scp-079.jpg"
@@ -207,6 +222,7 @@
     "summary": "Une créature reptilienne colossale dotée d'une régénération quasi absolue et d'une haine farouche envers toute forme de vie.",
     "report": "SCP-682 doit être maintenu en permanence dans une cuve d'acide chlorhydrique concentré pour ralentir sa régénération. Chaque tentative de neutralisation échoue car son organisme développe en quelques minutes une contre-mesure biologique adaptée à l'arme utilisée.",
     "redactedNote": "Enregistré lors de l'incident 682-B : alors qu'il ne restait que 13 % de sa masse corporelle, le sujet a parlé d'une voix grave et caverneuse pour demander pourquoi les humains « respiraient encore dans son air ».",
+    "lore": "Une théorie marginale du département de recherche avance que SCP-682 ne déteste pas la vie par cruauté, mais parce qu'il perçoit la réalité actuelle comme une erreur biologique à corriger."
     "attribution": "Dr Gears / Epic Phail Spy - CC BY-SA 3.0",
     "accent": "#A62626",
     "image": "/images/scp-682.jpg"
@@ -221,6 +237,7 @@
     "summary": "Une masse gélatineuse orange et translucide qui procure une euphorie immédiate à quiconque la touche.",
     "report": "SCP-999 se comporte comme un animal de compagnie affectueux. Son odeur change en fonction de la personne à proximité (généralement du chocolat, du linge propre ou de l'herbe fraîchement coupée). Il est utilisé pour soigner la dépression sévère et les traumatismes du personnel.",
     "redactedNote": "Des analyses internes suggèrent que SCP-999 est encore « juvénile » et que sa véritable capacité à neutraliser la haine brute pourrait un jour surpasser celle des armes de confinement conventionnelles.",
+    "lore": "Les chercheurs qui travaillent longtemps avec SCP-999 rapportent tous le même rêve récurrent : une grande salle blanche où l'entité reste immobile devant une porte verrouillée marquée du sceau écarlate."
     "attribution": "ProfSnider - CC BY-SA 3.0",
     "accent": "#4AF626",
     "image": "/images/scp-999.jpg"
@@ -235,6 +252,7 @@
     "summary": "Un masque de théâtre en porcelaine blanche dont l'expression change et qui suinte un liquide noir hautement corrosif.",
     "report": "Toute personne entrant dans son champ visuel proche ressent une compulsion irrésistible de le porter. Une fois posé sur un visage, le masque prend immédiatement le contrôle du système nerveux de l'hôte tout en décomposant ses tissus en quelques heures.",
     "redactedNote": "SCP-035 est un manipulateur hors pair. Le personnel assigné à sa cellule doit être relevé toutes les 48 heures afin d'éviter qu'il ne convainque les gardes de le libérer par simple conversation.",
+    "lore": "Lorsque le masque passe d'une expression comique à une expression tragique, les sismographes du site enregistrent une micro-vibration identique à une déglutition humaine."
     "attribution": "Kain Pathos Crow - CC BY-SA 3.0",
     "accent": "#A62626",
     "image": "/images/scp-035.jpg"
@@ -249,6 +267,7 @@
     "summary": "Un distributeur de boissons capable de servir absolument tout ce qui peut exister sous forme liquide, y compris des concepts.",
     "report": "Il suffit d'insérer 50 cents et de taper un nom sur le clavier alphanumérique. La machine matérialise un gobelet contenant le liquide demandé : du café parfait, du métal en fusion, ou même des substances théoriques comme « une tasse de nostalgie ».",
     "redactedNote": "Lorsque le chercheur Vance a tapé « une tasse de Joe », un collègue nommé Joseph a immédiatement perdu connaissance à l'autre bout du site. La requête « une tasse d'inconnu » a fait surchauffer le clavier.",
+    "lore": "En vérifiant le manuel d'entretien d'origine, un technicien a découvert que la fente à pièces ne mène à aucune caisse : les pièces tombent dans un tube vertical dont le fond n'a jamais été atteint par la sonde."
     "attribution": "Arcibi - CC BY-SA 3.0",
     "accent": "#D97706",
     "image": "/images/scp-294.jpg"
@@ -263,6 +282,7 @@
     "summary": "Une anguille marine gigantesque tapie au fond du golfe du Bengale, dont la sécrétion permet de fabriquer les amnésiques de la Fondation.",
     "report": "Longue de plus de 600 kilomètres, l'entité provoque une dissolution progressive de la mémoire et de l'identité chez les plongeurs qui s'en approchent. Malgré le risque extrême, la substance visqueuse qu'elle exsude est indispensable au secret mondial.",
     "redactedNote": "Le protocole Atzak exige l'envoi périodique de personnel de classe D près de la fosse. Les survivants ne se souviennent plus de leur propre nom, affirmant seulement : « Seule l'anguille reste. »",
+    "lore": "Plusieurs agents affectés au protocole Atzak ont commencé à écrire les mêmes dates dans leurs carnets, bien qu'ils soient incapables d'expliquer pourquoi ces jours leur semblent familiers."
     "attribution": "djkaktus / Joreth / A Random Day - CC BY-SA 3.0",
     "accent": "#0891B2",
     "image": "/images/scp-3000.jpg"
@@ -277,6 +297,7 @@
     "summary": "Un quai de métro carrelé de blanc qui n'apparaît sur aucun plan et où les rames arrivent toujours avec 12 minutes de retard sur 1984.",
     "report": "Accessible uniquement en changeant de correspondance un mardi pluvieux entre deux lignes désaffectées. Les distributeurs de journaux y vendent des éditions d'événements qui ne se sont jamais produits dans notre chronologie.",
     "redactedNote": "Trois usagers ont tenté de monter dans une rame en direction de « Terminus-Est ». Ils sont ressortis deux heures plus tard à leur point de départ, avec des billets compostés portant la date de demain.",
+    "lore": "Les plans d'urbanisme de 1972 mentionnent bien un projet de station intermédiaire à cet emplacement exact. Le chantier aurait été arrêté le jour où les ouvriers ont retrouvé des billets de métro déjà usés dans la roche."
     "attribution": "Archive // Omega (Original) - CC BY-SA 3.0",
     "accent": "#4AF626",
     "image": "/images/nw-104.jpg"
@@ -291,6 +312,7 @@
     "summary": "Une cabine téléphonique en verre dépoli qui sonne exactement une fois par semaine, bien que tous ses câbles soient coupés.",
     "report": "Si l'on décroche avant la troisième sonnerie, l'interlocuteur à l'autre bout du fil donne toujours un conseil banal mais étrangement précis pour éviter un petit accident dans les 24 heures suivantes.",
     "redactedNote": "Le dernier appel enregistré a été transcrit ainsi : « Ne prends pas le parapluie bleu aujourd'hui, et vérifie si ton chat est bien dans le salon. » L'agent n'avait pourtant jamais possédé de chat.",
+    "lore": "Un technicien a tenté d'enregistrer la tonalité sur un oscilloscope. La courbe produite n'était pas une onde sonore classique, mais une suite binaire répétant la même phrase : « Ne raccrochez pas encore. »"
     "attribution": "Archive // Omega (Original) - CC BY-SA 3.0",
     "accent": "#4AF626",
     "image": "/images/nw-119.jpg"
@@ -305,6 +327,7 @@
     "summary": "Un monte-charge industriel des années 60 capable d'ajouter un treizième sous-sol à n'importe quel immeuble de plus de quatre étages.",
     "report": "Le bouton « -13 » est soudé sur la plupart des panneaux, mais réapparaît parfois sous forme d'un autocollant jauni. À l'étage -13, les couloirs sentent l'ozone et les lampes fluorescentes grésillent en rythme avec le pouls du visiteur.",
     "redactedNote": "Les caméras de surveillance placées à l'intérieur de la cabine ne montrent rien d'autre que de la neige analogique dès que la porte se referme sur le niveau -13. Une horloge laissée sur place tourne désormais à l'envers.",
+    "lore": "Le bouton -13 a été retiré physiquement de trois immeubles différents. À chaque fois, un locataire a signalé que l'ascenseur s'arrêtait tout de même brièvement entre le sous-sol -2 et le rez-de-chaussée, le temps d'un soupir."
     "attribution": "Archive // Omega (Original) - CC BY-SA 3.0",
     "accent": "#A62626",
     "image": "/images/nw-207.jpg"
@@ -319,6 +342,7 @@
     "summary": "Une cabine photo automatique qui imprime quatre clichés de vous… mais toujours à un moment que vous avez complètement oublié.",
     "report": "Les tirages en noir et blanc sortent encore humides avec une forte odeur de fixateur argentique. Sur chaque photo, l'arrière-plan change et le sujet tient parfois un objet qu'il n'a jamais vu de sa vie.",
     "redactedNote": "Un archiviste a conservé la quatrième bandelette pendant six mois. Lorsqu'il a finalement reconnu la pièce en arrière-plan, il a réalisé qu'elle n'avait pas encore été construite dans le bâtiment où il travaillait.",
+    "lore": "Aucune des photos imprimées par NW-312 ne se dégrade avec le temps. En revanche, les personnes qui conservent les bandelettes dans leur portefeuille oublient progressivement le visage de l'individu photographié."
     "attribution": "Archive // Omega (Original) - CC BY-SA 3.0",
     "accent": "#D97706",
     "image": "/images/nw-312.jpg"
