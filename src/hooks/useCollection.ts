@@ -5,6 +5,7 @@ const STORAGE_KEY = 'archive_omega_collection_v1';
 
 export const PACK_COST_CR = 100;
 export const DAILY_FREE_PACKS = 3;
+export const LORE_DUPLICATE_COST = 2;
 
 export const DUPLICATE_SELL_VALUES: Record<ContainmentClass, number> = {
   SAFE: 15,
@@ -23,8 +24,9 @@ const DEFAULT_STATE: CollectionState = {
     'NW-001': 1,
   },
   decryptedNotes: [],
+  unlockedLore: [],
   packsOpened: 0,
-  credits: 100, // Petit capital de départ
+  credits: 100,
   dailyPacksLeft: DAILY_FREE_PACKS,
   lastDailyDate: getTodayKey(),
 };
@@ -39,6 +41,9 @@ function hydrateState(raw: Partial<CollectionState> | null): CollectionState {
     decryptedNotes: Array.isArray(raw?.decryptedNotes)
       ? raw.decryptedNotes.filter((id): id is string => typeof id === 'string')
       : [],
+    unlockedLore: Array.isArray(raw?.unlockedLore)
+      ? raw.unlockedLore.filter((id): id is string => typeof id === 'string')
+      : [],
     packsOpened: typeof raw?.packsOpened === 'number' ? raw.packsOpened : 0,
     credits: typeof raw?.credits === 'number' ? raw.credits : 100,
     dailyPacksLeft:
@@ -49,7 +54,6 @@ function hydrateState(raw: Partial<CollectionState> | null): CollectionState {
       typeof raw?.lastDailyDate === 'string' ? raw.lastDailyDate : today,
   };
 
-  // Recharge automatique des 3 dossiers gratuits à minuit
   if (base.lastDailyDate !== today) {
     base.dailyPacksLeft = DAILY_FREE_PACKS;
     base.lastDailyDate = today;
@@ -133,7 +137,7 @@ export function useCollection() {
     });
   }, []);
 
-  /** Décrypte la note Niveau 4 (gratuitement ou en consommant 1 doublon si disponible) */
+  /** Décrypte la note Niveau 4 (palier 2) */
   const decryptNote = useCallback((cardId: string, useDuplicate = false) => {
     setState((prev) => {
       if (prev.decryptedNotes.includes(cardId)) return prev;
@@ -149,13 +153,34 @@ export function useCollection() {
     });
   }, []);
 
+  /** Débloque le palier 3 (lore) en sacrifiant 2 doublons (garde toujours 1 exemplaire) */
+  const unlockLore = useCallback((cardId: string): boolean => {
+    let success = false;
+    setState((prev) => {
+      if (prev.unlockedLore.includes(cardId)) return prev;
+      const count = prev.unlocked[cardId] || 0;
+      if (count <= LORE_DUPLICATE_COST) return prev; // Il faut count >= 3
+
+      success = true;
+      return {
+        ...prev,
+        unlocked: {
+          ...prev.unlocked,
+          [cardId]: count - LORE_DUPLICATE_COST,
+        },
+        unlockedLore: [...prev.unlockedLore, cardId],
+      };
+    });
+    return success;
+  }, []);
+
   /** Revend 1 doublon contre des Crédits d'Accréditation (CR) */
   const sellDuplicate = useCallback(
     (cardId: string, cardClass: ContainmentClass): number => {
       let gained = 0;
       setState((prev) => {
         const count = prev.unlocked[cardId] || 0;
-        if (count <= 1) return prev; // On garde toujours au moins 1 exemplaire
+        if (count <= 1) return prev;
         gained = DUPLICATE_SELL_VALUES[cardClass];
         return {
           ...prev,
@@ -206,6 +231,7 @@ export function useCollection() {
     consumePack,
     addCards,
     decryptNote,
+    unlockLore,
     sellDuplicate,
     addCredits,
     importCollection,
