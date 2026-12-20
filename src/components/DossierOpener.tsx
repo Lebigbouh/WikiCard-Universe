@@ -1,12 +1,18 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FolderLock, Sparkles, RefreshCw } from 'lucide-react';
+import { FolderLock, Sparkles, RefreshCw, Coins, Lock } from 'lucide-react';
 import { AnomalyCard, ContainmentClass } from '../types/card';
 import { Card } from './Card';
+import { sfx } from '../utils/sound';
+import { PACK_COST_CR } from '../hooks/useCollection';
 
 interface DossierOpenerProps {
   allCards: AnomalyCard[];
   unlockedMap: Record<string, number>;
+  dailyPacksLeft: number;
+  credits: number;
+  canOpenPack: boolean;
+  onConsumePack: () => boolean;
   onCardsDrawn: (cardIds: string[]) => void;
 }
 
@@ -43,6 +49,10 @@ function drawRandomCards(allCards: AnomalyCard[], count = 3): AnomalyCard[] {
 export const DossierOpener: React.FC<DossierOpenerProps> = ({
   allCards,
   unlockedMap,
+  dailyPacksLeft,
+  credits,
+  canOpenPack,
+  onConsumePack,
   onCardsDrawn,
 }) => {
   const [drawnCards, setDrawnCards] = useState<AnomalyCard[]>([]);
@@ -51,6 +61,11 @@ export const DossierOpener: React.FC<DossierOpenerProps> = ({
   const [isOpening, setIsOpening] = useState(false);
 
   const handleOpenPack = () => {
+    if (!canOpenPack || isOpening) return;
+    const ok = onConsumePack();
+    if (!ok) return;
+
+    sfx.openPack();
     setIsOpening(true);
     setDrawnCards([]);
     setRevealed([false, false, false]);
@@ -65,6 +80,7 @@ export const DossierOpener: React.FC<DossierOpenerProps> = ({
   };
 
   const revealCard = (index: number) => {
+    sfx.flip();
     setRevealed((prev) => prev.map((val, i) => (i === index ? true : val)));
   };
 
@@ -72,7 +88,7 @@ export const DossierOpener: React.FC<DossierOpenerProps> = ({
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col items-center py-8 font-mono">
-      <div className="mb-8 text-center">
+      <div className="mb-6 text-center">
         <p className="text-xs tracking-[0.25em] text-[#4AF626]">
           // TERMINAL DE DÉCLASSIFICATION
         </p>
@@ -80,31 +96,63 @@ export const DossierOpener: React.FC<DossierOpenerProps> = ({
           Dossiers Scellés
         </h2>
         <p className="mt-2 max-w-md text-xs text-zinc-400">
-          Ouvrez un dossier confidentiel pour révéler 3 anomalies aléatoires.
-          Les doublons augmentent votre niveau d&apos;accréditation.
+          3 dossiers gratuits par jour, puis {PACK_COST_CR} CR l&apos;unité.
+          Gagnez des crédits en duel ou en revendant vos doublons.
         </p>
+      </div>
+
+      {/* Bandeau de ressources */}
+      <div className="mb-8 flex flex-wrap items-center justify-center gap-4 border border-zinc-800 bg-[#141518] px-5 py-3 text-xs">
+        <span className="text-zinc-400">
+          Gratuits aujourd&apos;hui :{' '}
+          <strong className={dailyPacksLeft > 0 ? 'text-[#4AF626]' : 'text-zinc-500'}>
+            {dailyPacksLeft} / 3
+          </strong>
+        </span>
+        <span className="text-zinc-700">|</span>
+        <span className="flex items-center gap-1.5 text-zinc-400">
+          <Coins className="h-3.5 w-3.5 text-[#D97706]" />
+          Solde : <strong className="text-[#D97706]">{credits} CR</strong>
+        </span>
       </div>
 
       {/* Bouton / Enveloppe fermée */}
       {drawnCards.length === 0 && (
         <motion.button
           onClick={handleOpenPack}
-          disabled={isOpening}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          className="group relative flex h-64 w-80 flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#A62626]/70 bg-[#141518] p-6 text-center shadow-2xl transition hover:border-[#A62626]"
+          disabled={!canOpenPack || isOpening}
+          whileHover={canOpenPack ? { scale: 1.03 } : undefined}
+          whileTap={canOpenPack ? { scale: 0.97 } : undefined}
+          className={`group relative flex h-64 w-80 flex-col items-center justify-center rounded-sm border-2 border-dashed p-6 text-center shadow-2xl transition ${
+            canOpenPack
+              ? 'border-[#A62626]/70 bg-[#141518] hover:border-[#A62626]'
+              : 'cursor-not-allowed border-zinc-800 bg-[#111214] opacity-60'
+          }`}
         >
-          <motion.div
-            animate={isOpening ? { rotate: [0, -6, 6, -6, 0], scale: 1.08 } : {}}
-            transition={{ duration: 0.5 }}
-          >
-            <FolderLock className="mb-4 h-16 w-16 text-[#A62626]" />
-          </motion.div>
+          {canOpenPack ? (
+            <motion.div
+              animate={isOpening ? { rotate: [0, -6, 6, -6, 0], scale: 1.08 } : {}}
+              transition={{ duration: 0.5 }}
+            >
+              <FolderLock className="mb-4 h-16 w-16 text-[#A62626]" />
+            </motion.div>
+          ) : (
+            <Lock className="mb-4 h-16 w-16 text-zinc-600" />
+          )}
+
           <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#EAE6DF]">
-            {isOpening ? 'DÉCHIFFREMENT...' : 'BRISER LE SCEAU'}
+            {isOpening
+              ? 'DÉCHIFFREMENT...'
+              : !canOpenPack
+              ? 'CRÉDITS INSUFFISANTS'
+              : dailyPacksLeft > 0
+              ? 'BRISER LE SCEAU (GRATUIT)'
+              : `BRISER LE SCEAU (${PACK_COST_CR} CR)`}
           </span>
           <span className="mt-2 text-[10px] text-zinc-500">
-            CONTENU : 3 FICHES D&apos;ANOMALIE
+            {canOpenPack
+              ? "CONTENU : 3 FICHES D'ANOMALIE"
+              : 'Faites un Duel ou vendez un doublon'}
           </span>
         </motion.button>
       )}
@@ -144,11 +192,11 @@ export const DossierOpener: React.FC<DossierOpenerProps> = ({
                         <div className="mb-2 text-center">
                           {isNew ? (
                             <span className="inline-block border border-[#4AF626]/60 bg-[#4AF626]/10 px-2 py-0.5 text-[10px] font-bold tracking-widest text-[#4AF626]">
-                              NOUVELLE ANOMALIE
+                              NOUVELLE (+10 CR)
                             </span>
                           ) : (
                             <span className="inline-block border border-zinc-600 bg-zinc-800/80 px-2 py-0.5 text-[10px] font-bold tracking-widest text-zinc-300">
-                              DOUBLON (ACCRÉDITATION +1)
+                              DOUBLON (+1)
                             </span>
                           )}
                         </div>
@@ -165,10 +213,13 @@ export const DossierOpener: React.FC<DossierOpenerProps> = ({
               })}
             </div>
 
-            <div className="mt-8 flex justify-center gap-4">
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               {!allRevealed && (
                 <button
-                  onClick={() => setRevealed([true, true, true])}
+                  onClick={() => {
+                    sfx.flip();
+                    setRevealed([true, true, true]);
+                  }}
                   className="border border-zinc-700 bg-zinc-900 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#EAE6DF] transition hover:border-zinc-400"
                 >
                   Tout révéler
@@ -176,10 +227,13 @@ export const DossierOpener: React.FC<DossierOpenerProps> = ({
               )}
               <button
                 onClick={handleOpenPack}
-                className="flex items-center gap-2 border border-[#A62626] bg-[#A62626]/20 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#EAE6DF] transition hover:bg-[#A62626]/40"
+                disabled={!canOpenPack}
+                className="flex items-center gap-2 border border-[#A62626] bg-[#A62626]/20 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#EAE6DF] transition hover:bg-[#A62626]/40 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                Ouvrir un autre dossier
+                {dailyPacksLeft > 0
+                  ? 'Ouvrir (Gratuit)'
+                  : `Ouvrir (${PACK_COST_CR} CR)`}
               </button>
             </div>
           </div>
